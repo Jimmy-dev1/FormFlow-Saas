@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f8fc" />
+    <meta name="description" content="Build beautiful forms and turn every response into your next opportunity with FormFlow." />
+    <title>FormFlow — Forms that move you forward</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root { color-scheme: light; font-family: "DM Sans", sans-serif; }
+      body { background: #f7f8fc; color: #172033; }
+      h1, h2, h3, .brand { font-family: "Manrope", sans-serif; }
+      .hero-glow { background: radial-gradient(ellipse at 50% 0%, rgba(181, 166, 255, .18), transparent 58%); }
+      .dot-grid { background-image: radial-gradient(#c9cde0 1px, transparent 1px); background-size: 19px 19px; }
+      .soft-shadow { box-shadow: 0 24px 80px rgba(32, 38, 72, .09), 0 2px 8px rgba(32, 38, 72, .04); }
+      [x-cloak] { display: none !important; }
+      .scrollbar-none::-webkit-scrollbar { display: none; }
+      .scrollbar-none { scrollbar-width: none; }
+    </style>
+  </head>
+  <body x-data="formFlowApp()" x-init="init()" class="min-h-screen">
+    <div class="hero-glow min-h-screen">
+      <header class="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
+        <a href="#" class="flex items-center gap-2.5" aria-label="FormFlow home">
+          <span class="grid h-9 w-9 place-items-center rounded-xl bg-[#6b5cff] text-white shadow-lg shadow-violet-200">
+            <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><path d="M5 6.5h14M5 12h9M5 17.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m16 15 2.2 2.2L22 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand text-lg font-extrabold tracking-tight text-[#20243a]">formflow</span>
+        </a>
+        <nav class="hidden items-center gap-8 text-sm font-medium text-slate-500 md:flex">
+          <a href="#features" class="transition hover:text-slate-900">Why FormFlow</a>
+          <a href="#demo" class="transition hover:text-slate-900">Live demo</a>
+          <a href="#responses" class="transition hover:text-slate-900">Responses</a>
+        </nav>
+        <a href="#demo" class="rounded-full bg-[#20243a] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#383c54]">Try it free <span aria-hidden="true">↗</span></a>
+      </header>
+
+      <main>
+        <section class="relative mx-auto max-w-7xl px-5 pb-12 pt-16 text-center sm:px-8 sm:pt-20">
+          <div class="dot-grid pointer-events-none absolute inset-x-1/4 top-8 -z-10 h-64 opacity-25 [mask-image:radial-gradient(ellipse_at_center,black,transparent_72%)]"></div>
+          <div class="mx-auto mb-6 inline-flex items-center gap-2 rounded-full border border-violet-100 bg-white/80 px-3.5 py-1.5 text-xs font-semibold text-[#6b5cff] shadow-sm">
+            <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span></span>
+            FORMS, WITHOUT THE FRICTION
+          </div>
+          <h1 class="mx-auto max-w-4xl text-4xl font-extrabold leading-[1.12] tracking-[-0.045em] text-[#20243a] sm:text-6xl lg:text-7xl">Make every form feel like <span class="bg-gradient-to-r from-[#6858ef] to-[#a16cff] bg-clip-text text-transparent">a fresh start.</span></h1>
+          <p class="mx-auto mt-6 max-w-2xl text-base leading-7 text-slate-500 sm:text-lg">Create delightful forms, capture the details that matter, and turn every response into meaningful momentum.</p>
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <a href="#demo" class="rounded-full bg-[#6b5cff] px-6 py-3 text-sm font-bold text-white shadow-lg shadow-violet-200 transition hover:-translate-y-0.5 hover:bg-[#5849eb]">Build your first form <span class="ml-1">→</span></a>
+            <a href="#features" class="rounded-full border border-slate-200 bg-white px-6 py-3 text-sm font-semibold text-slate-600 transition hover:border-slate-300 hover:bg-slate-50">See how it works</a>
+          </div>
+          <div class="mt-6 flex items-center justify-center gap-2 text-xs text-slate-400"><span class="flex -space-x-2"><span class="grid h-6 w-6 place-items-center rounded-full border-2 border-[#f7f8fc] bg-rose-200 text-[9px] font-bold text-rose-700">A</span><span class="grid h-6 w-6 place-items-center rounded-full border-2 border-[#f7f8fc] bg-amber-200 text-[9px] font-bold text-amber-700">M</span><span class="grid h-6 w-6 place-items-center rounded-full border-2 border-[#f7f8fc] bg-sky-200 text-[9px] font-bold text-sky-700">J</span></span><span>Loved by teams building what’s next</span></div>
+        </section>
+
+        <section id="demo" class="mx-auto max-w-7xl scroll-mt-8 px-5 pb-24 sm:px-8">
+          <div class="soft-shadow overflow-hidden rounded-[26px] border border-white bg-white">
+            <div class="flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-7">
+              <div class="flex items-center gap-3">
+                <div class="flex gap-1.5"><span class="h-2.5 w-2.5 rounded-full bg-[#ff8c86]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#ffc966]"></span><span class="h-2.5 w-2.5 rounded-full bg-[#55d6a5]"></span></div>
+                <span class="hidden text-xs font-medium text-slate-400 sm:inline">formflow.app / workspace</span>
+              </div>
+              <div class="flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1.5 text-[11px] font-semibold text-emerald-700"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span> LIVE PREVIEW</div>
+            </div>
+            <div class="grid lg:grid-cols-[1fr_1.05fr]">
+              <div class="border-b border-slate-100 p-6 sm:p-9 lg:border-b-0 lg:border-r">
+                <div class="mb-7 flex items-start justify-between">
+                  <div><p class="text-xs font-bold uppercase tracking-[.16em] text-[#8b7df8]">Your form</p><h2 class="mt-2 text-2xl font-extrabold tracking-tight text-[#20243a]">A little hello goes a long way.</h2><p class="mt-2 max-w-md text-sm leading-6 text-slate-500">Share a few details and our team will be in touch with ideas made just for you.</p></div>
+                  <span class="hidden rounded-xl bg-violet-50 p-2.5 text-[#6b5cff] sm:block"><svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><path d="M7 3.75h7.5L19 8.25v12A1.75 1.75 0 0 1 17.25 22h-10A1.75 1.75 0 0 1 5.5 20.25V5.5A1.75 1.75 0 0 1 7.25 3.75Z" stroke="currentColor" stroke-width="1.6"/><path d="M14 4v5h5M8.5 13h7M8.5 16.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                </div>
+                <form @submit.prevent="submitForm" class="space-y-4">
+                  <div><label for="name" class="mb-1.5 block text-xs font-semibold text-slate-600">Your name <span class="text-rose-400">*</span></label><input id="name" x-model="form.name" required maxlength="100" autocomplete="name" placeholder="e.g. Alex Morgan" class="w-full rounded-xl border border-slate-200 bg-[#fcfcfe] px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-300 focus:border-[#8c7dff] focus:ring-4 focus:ring-violet-50" /></div>
+                  <div><label for="email" class="mb-1.5 block text-xs font-semibold text-slate-600">Work email <span class="text-rose-400">*</span></label><input id="email" x-model="form.email" required maxlength="254" type="email" autocomplete="email" placeholder="you@company.com" class="w-full rounded-xl border border-slate-200 bg-[#fcfcfe] px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-300 focus:border-[#8c7dff] focus:ring-4 focus:ring-violet-50" /></div>
+                  <div><label for="company" class="mb-1.5 block text-xs font-semibold text-slate-600">Company <span class="font-normal text-slate-400">(optional)</span></label><input id="company" x-model="form.company" maxlength="120" autocomplete="organization" placeholder="Where do you work?" class="w-full rounded-xl border border-slate-200 bg-[#fcfcfe] px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-300 focus:border-[#8c7dff] focus:ring-4 focus:ring-violet-50" /></div>
+                  <div><label for="message" class="mb-1.5 block text-xs font-semibold text-slate-600">What are you working on? <span class="font-normal text-slate-400">(optional)</span></label><textarea id="message" x-model="form.message" maxlength="1000" rows="3" placeholder="Tell us a little about it..." class="w-full resize-none rounded-xl border border-slate-200 bg-[#fcfcfe] px-4 py-3 text-sm text-slate-800 outline-none transition placeholder:text-slate-300 focus:border-[#8c7dff] focus:ring-4 focus:ring-violet-50"></textarea></div>
+                  <button type="submit" :disabled="submitting" class="flex w-full items-center justify-center gap-2 rounded-xl bg-[#6b5cff] px-5 py-3.5 text-sm font-bold text-white shadow-md shadow-violet-100 transition hover:bg-[#5849eb] disabled:cursor-wait disabled:opacity-70"><span x-text="submitting ? 'Sending your response…' : 'Send my response'"></span><span x-show="!submitting" aria-hidden="true">↗</span></button>
+                  <p x-cloak x-show="notice" x-text="notice" :class="noticeType === 'success' ? 'text-emerald-600' : 'text-rose-600'" class="text-center text-xs font-medium" role="status" aria-live="polite"></p>
+                  <p class="text-center text-[11px] text-slate-400">Your details stay yours. No spam, ever.</p>
+                </form>
+              </div>
+              <div class="bg-[#fbfbfe] p-6 sm:p-9">
+                <div class="flex items-center justify-between">
+                  <div><p class="text-xs font-bold uppercase tracking-[.16em] text-[#8b7df8]">Response inbox</p><h2 class="mt-2 text-xl font-extrabold tracking-tight text-[#20243a]">Your people, in one place.</h2></div>
+                  <div class="grid h-10 w-10 place-items-center rounded-xl bg-white text-slate-400 shadow-sm"><svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><path d="M4 5.5h16v13H4zM4 8l8 5 8-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                </div>
+                <div class="mt-6 flex items-center gap-3 rounded-2xl border border-slate-100 bg-white p-4">
+                  <span class="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-violet-100 text-sm font-bold text-violet-700">↗</span>
+                  <div class="min-w-0 flex-1"><p class="text-xs font-semibold text-slate-500">TOTAL RESPONSES</p><p class="mt-0.5 text-2xl font-extrabold tracking-tight text-[#20243a]" x-text="entries.length"></p></div>
+                  <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700">LIVE</span>
+                </div>
+                <div id="responses" class="mt-5 scroll-mt-8">
+                  <div class="mb-3 flex items-center justify-between"><p class="text-xs font-bold uppercase tracking-[.12em] text-slate-400">Recent submissions</p><button @click="loadEntries" type="button" class="text-xs font-semibold text-[#6b5cff] hover:text-[#4f40d8]">Refresh</button></div>
+                  <div class="max-h-[355px] space-y-2.5 overflow-y-auto pr-1 scrollbar-none">
+                    <template x-for="entry in entries" :key="entry.id">
+                      <article class="flex items-start gap-3 rounded-2xl border border-slate-100 bg-white p-3.5">
+                        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f0edff] text-xs font-bold text-[#6b5cff]" x-text="initials(entry.name)"></span>
+                        <div class="min-w-0 flex-1"><div class="flex flex-wrap items-baseline justify-between gap-x-2"><p class="truncate text-sm font-bold text-slate-700" x-text="entry.name"></p><time class="text-[10px] text-slate-400" x-text="formatDate(entry.created_at)"></time></div><p class="truncate text-xs text-slate-400" x-text="entry.email"></p><p x-show="entry.company" class="mt-1 truncate text-xs text-slate-500" x-text="entry.company"></p><p x-show="entry.message" class="mt-2 line-clamp-2 text-xs leading-5 text-slate-500" x-text="entry.message"></p></div>
+                      </article>
+                    </template>
+                    <div x-cloak x-show="!entries.length && !loading" class="rounded-2xl border border-dashed border-slate-200 bg-white px-5 py-10 text-center"><span class="mx-auto grid h-11 w-11 place-items-center rounded-full bg-slate-50 text-slate-400">✳</span><p class="mt-3 text-sm font-semibold text-slate-600">Your inbox is ready</p><p class="mt-1 text-xs text-slate-400">Send the first response to see it land here.</p></div>
+                    <p x-cloak x-show="loading" class="py-8 text-center text-xs text-slate-400">Loading responses…</p>
+                    <p x-cloak x-show="loadError" x-text="loadError" class="rounded-xl bg-rose-50 p-3 text-xs text-rose-600" role="alert"></p>
+                  </div>
+                </div>
+                <div class="mt-5 flex items-center gap-2 rounded-xl bg-[#f1efff] px-3.5 py-3 text-xs text-[#6b5cff]"><span class="text-base">✦</span><span>Every response is saved securely to your workspace.</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="features" class="mx-auto max-w-7xl px-5 pb-24 sm:px-8">
+          <div class="mb-10 text-center"><p class="text-xs font-bold uppercase tracking-[.16em] text-[#8b7df8]">The FormFlow difference</p><h2 class="mt-3 text-3xl font-extrabold tracking-tight text-[#20243a] sm:text-4xl">A better way to ask.</h2><p class="mx-auto mt-3 max-w-xl text-sm leading-6 text-slate-500">Everything you need to make the first hello feel effortless—for you and the people filling out your forms.</p></div>
+          <div class="grid gap-4 md:grid-cols-3">
+            <article class="rounded-2xl border border-slate-100 bg-white p-6"><span class="grid h-11 w-11 place-items-center rounded-xl bg-violet-50 text-xl text-[#6b5cff]">✳</span><h3 class="mt-5 text-base font-extrabold text-[#20243a]">Made to feel easy</h3><p class="mt-2 text-sm leading-6 text-slate-500">Thoughtful, distraction-free forms that make responding a pleasure.</p></article>
+            <article class="rounded-2xl border border-slate-100 bg-white p-6"><span class="grid h-11 w-11 place-items-center rounded-xl bg-emerald-50 text-xl text-emerald-600">↗</span><h3 class="mt-5 text-base font-extrabold text-[#20243a]">Responses that flow</h3><p class="mt-2 text-sm leading-6 text-slate-500">See every new lead in one live inbox, ready for your next move.</p></article>
+            <article class="rounded-2xl border border-slate-100 bg-white p-6"><span class="grid h-11 w-11 place-items-center rounded-xl bg-amber-50 text-xl text-amber-600">⌁</span><h3 class="mt-5 text-base font-extrabold text-[#20243a]">Your data, in your hands</h3><p class="mt-2 text-sm leading-6 text-slate-500">Your submissions are stored securely and available whenever you need them.</p></article>
+          </div>
+        </section>
+      </main>
+      <footer class="border-t border-slate-200/70 bg-white/60">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-slate-400 sm:flex-row sm:px-8">
+          <span>© 2026 FormFlow. Made for what’s next.</span>
+          <span class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5"><span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>API <span class="font-semibold text-slate-600" x-text="version ? `v${version}` : 'connecting…'"></span></span>
+        </div>
+      </footer>
+    </div>
+    <script>
+      function formFlowApp() {
+        return {
+          form: { name: '', email: '', company: '', message: '' },
+          entries: [],
+          version: '',
+          submitting: false,
+          loading: true,
+          notice: '',
+          noticeType: 'success',
+          loadError: '',
+          async init() {
+            await Promise.all([this.loadVersion(), this.loadEntries()]);
+          },
+          async loadVersion() {
+            try {
+              const response = await fetch('/api/version');
+              if (!response.ok) throw new Error('Version service unavailable');
+              const data = await response.json();
+              this.version = data.version || 'unknown';
+            } catch (error) {
+              this.version = 'offline';
+            }
+          },
+          async loadEntries() {
+            this.loading = true;
+            this.loadError = '';
+            try {
+              const response = await fetch('/api/submissions');
+              if (!response.ok) throw new Error('Could not load responses. Try refreshing.');
+              const data = await response.json();
+              this.entries = data.submissions;
+            } catch (error) {
+              this.loadError = error.message || 'Could not load responses.';
+            } finally {
+              this.loading = false;
+            }
+          },
+          async submitForm() {
+            this.submitting = true;
+            this.notice = '';
+            try {
+              const response = await fetch('/api/submissions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(this.form)
+              });
+              const data = await response.json();
+              if (!response.ok) throw new Error(data.error || 'Unable to send your response.');
+              this.form = { name: '', email: '', company: '', message: '' };
+              this.notice = 'Thanks! Your response is on its way.';
+              this.noticeType = 'success';
+              await this.loadEntries();
+            } catch (error) {
+              this.notice = error.message || 'Unable to send your response. Please try again.';
+              this.noticeType = 'error';
+            } finally {
+              this.submitting = false;
+            }
+          },
+          initials(name) {
+            return (name || '?').trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase();
+          },
+          formatDate(value) {
+            if (!value) return '';
+            return new Intl.DateTimeFormat(undefined, { month: 'short', day: 'numeric' }).format(new Date(value));
+          }
+        };
+      }
+    </script>
+  </body>
+</html>
