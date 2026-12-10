@@ -25,6 +25,9 @@
   </head>
   <body x-data="formFlowApp()" x-init="init()" class="min-h-screen">
     <div class="hero-glow min-h-screen">
+      <div class="bg-[#20243a] px-5 py-2.5 text-center text-xs font-semibold tracking-wide text-white">
+        FormFlow v2.0 — Now with CSV Export
+      </div>
       <header class="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8">
         <a href="#" class="flex items-center gap-2.5" aria-label="FormFlow home">
           <span class="grid h-9 w-9 place-items-center rounded-xl bg-[#6b5cff] text-white shadow-lg shadow-violet-200">
@@ -92,7 +95,7 @@
                   <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-bold text-emerald-700">LIVE</span>
                 </div>
                 <div id="responses" class="mt-5 scroll-mt-8">
-                  <div class="mb-3 flex items-center justify-between"><p class="text-xs font-bold uppercase tracking-[.12em] text-slate-400">Recent submissions</p><button @click="loadEntries" type="button" class="text-xs font-semibold text-[#6b5cff] hover:text-[#4f40d8]">Refresh</button></div>
+                  <div class="mb-3 flex flex-wrap items-center justify-between gap-2"><p class="text-xs font-bold uppercase tracking-[.12em] text-slate-400">Recent submissions</p><div class="flex items-center gap-3"><button @click="exportCSV" type="button" :disabled="!entries.length" class="text-xs font-semibold text-[#6b5cff] hover:text-[#4f40d8] disabled:cursor-not-allowed disabled:text-slate-300">Export CSV</button><button @click="loadEntries" type="button" class="text-xs font-semibold text-[#6b5cff] hover:text-[#4f40d8]">Refresh</button></div></div>
                   <div class="max-h-[355px] space-y-2.5 overflow-y-auto pr-1 scrollbar-none">
                     <template x-for="entry in entries" :key="entry.id">
                       <article class="flex items-start gap-3 rounded-2xl border border-slate-100 bg-white p-3.5">
@@ -186,6 +189,26 @@
             } finally {
               this.submitting = false;
             }
+          },
+          exportCSV() {
+            if (!this.entries.length) return;
+            const columns = ['id', 'name', 'email', 'company', 'message', 'created_at'];
+            const escapeCSV = value => {
+              const text = value === null || value === undefined ? '' : String(value);
+              return `"${text.replace(/"/g, '""')}"`;
+            };
+            const rows = [columns.join(','), ...this.entries.map(entry =>
+              columns.map(column => escapeCSV(entry[column])).join(',')
+            )];
+            const blob = new Blob(['\ufeff', rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `formflow-submissions-${new Date().toISOString().slice(0, 10)}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            URL.revokeObjectURL(url);
           },
           initials(name) {
             return (name || '?').trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase();
