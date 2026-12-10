@@ -39,6 +39,15 @@ jobs:
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/formflow-backend:${{ steps.commit.outputs.short_sha }}
 
+      - name: Copy Docker Compose file to VM
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          source: docker-compose.yml
+          target: /opt/formflow
+
       - name: Deploy to VM
         uses: appleboy/ssh-action@v1
         env:
